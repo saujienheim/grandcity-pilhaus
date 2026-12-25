@@ -331,6 +331,9 @@ body.ph-lock{overflow:hidden}
 }
 .ph-pickbar-change:hover{background:var(--ph-navy);color:var(--ph-gold-2)}
 
+/* 숨김 허니팟 (스팸 봇 차단용) */
+.ph-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+
 /* 언더라인 미니멀 입력칸 */
 .ph-ul-field{margin-top:16px;padding:0 2px}
 .ph-ul-field label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--ph-gold-ink);margin-bottom:2px}
@@ -382,16 +385,26 @@ body.ph-lock{overflow:hidden}
 .ph-summary span{color:var(--ph-muted);flex:0 0 auto}
 .ph-summary b{color:var(--ph-navy);text-align:right;font-weight:800}
 .ph-done-go{
-  display:flex;align-items:center;justify-content:center;height:54px;margin-top:14px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;gap:8px;height:54px;margin-top:14px;border-radius:16px;
   background:linear-gradient(135deg,#e0c48d,#b18a4e);color:#16333a;font-size:16px;font-weight:800;
   letter-spacing:-.01em;text-decoration:none;box-shadow:0 8px 20px rgba(177,138,78,.32);
 }
-.ph-done-call{
-  display:flex;align-items:center;justify-content:center;gap:7px;height:48px;margin-top:8px;border-radius:16px;
-  border:1px solid var(--ph-navy);background:#fff;color:var(--ph-navy);font-size:15px;font-weight:800;text-decoration:none;
+.ph-done-go svg{width:18px;height:18px;flex:0 0 auto}
+.ph-done-copy{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:48px;margin-top:8px;border-radius:16px;
+  border:1px solid var(--ph-navy);background:#fff;color:var(--ph-navy);font-family:var(--sans);font-size:15px;font-weight:800;
+  letter-spacing:-.01em;cursor:pointer;
 }
+.ph-done-copy:hover{background:var(--ph-gold-soft);border-color:var(--ph-gold)}
 .ph-done-note{margin-top:10px;font-size:11.5px;line-height:1.55;color:var(--ph-muted)}
 .ph-done-back{display:inline-block;margin-top:8px;padding:7px 10px;border:0;background:none;color:var(--ph-muted);font-size:12.5px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ph-done-close{
+  display:flex;align-items:center;justify-content:center;width:100%;height:48px;margin-top:8px;border-radius:16px;
+  border:1px solid var(--ph-line-2);background:#fff;color:var(--ph-navy);font-family:var(--sans);font-size:15px;font-weight:800;
+  letter-spacing:-.01em;cursor:pointer;
+}
+.ph-done-close:hover{border-color:var(--ph-navy);background:var(--ph-gold-soft)}
+.ph-done.is-fallback .ph-done-ic{background:var(--ph-gold-soft);border-color:var(--ph-gold);color:var(--ph-gold-ink);box-shadow:0 0 0 4px rgba(177,138,78,.14)}
 
 @keyframes phSheetUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes phStepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}

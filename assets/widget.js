@@ -10,12 +10,17 @@
   var TEL_HREF = "tel:15551903";
   var TEL_TEXT = "1555-1903";
   var RESERVE_URL = "https://naver.me/GVVFnUeY";
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/sinhwa9865@naver.com";
+  var FORM_SUBJECT = "[그랑시티 필하우스] 새 방문예약 접수";
+  var COMPLEX_NAME = "천안아산역 그랑시티 필하우스";
   var FALLBACK_TEXT = "문의하신 내용은 현재 안내 자료에서 확인되지 않습니다. 실시간 잔여 동·호수와 세부 조건은 1555-1903 또는 모델하우스 방문예약으로 바로 확인해 드립니다.";
 
   var ICON_SPARK = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z" fill="currentColor"/><path d="M18.6 15.2l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z" fill="currentColor" opacity=".65"/></svg>';
   var ICON_SPARKLE = '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M12 0c.72 6.62 4.66 10.56 12 12-7.34 1.44-11.28 5.38-12 12-.72-6.62-4.66-10.56-12-12C7.34 10.56 11.28 6.62 12 0z" fill="currentColor"/></svg>';
   var AVATAR_SRC = "assets/ai-bot-cutout.webp";
   var ICON_PHONE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+  var ICON_CHECK = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>';
+  var ICON_PHONE_LG = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
   var ICON_MIC = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.8" width="6" height="10.6" rx="3"/><path d="M5.2 11a6.8 6.8 0 0 0 13.6 0"/><path d="M12 17.8v3.2"/></svg>';
   var ICON_SEND = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5.5"/><path d="M5.8 11.7L12 5.5l6.2 6.2"/></svg>';
 
@@ -230,6 +235,7 @@
               '<button type="button" class="ph-pickbar-change" id="phPickChange">변경</button>',
             '</div>',
             '<form id="phVisitForm" novalidate>',
+              '<div class="ph-hp" aria-hidden="true"><label for="phHoney">회사명</label><input id="phHoney" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>',
               '<div class="ph-ul-field" id="phFName">',
                 '<label for="phName">예약자 성함</label>',
                 '<input id="phName" type="text" placeholder="성함을 입력해 주세요" autocomplete="name" maxlength="20">',
@@ -246,19 +252,20 @@
               '<p class="ph-vm-err" id="phErr" role="alert"></p>',
               '<div class="ph-vm-actions">',
                 '<button type="button" class="ph-vm-back" id="phStep2Back">이전</button>',
-                '<button type="submit" class="ph-vm-primary ph-vm-submit">사전 예약 진행하기</button>',
+                '<button type="submit" class="ph-vm-primary ph-vm-submit" id="phSubmitBtn">사전 방문예약 접수하기</button>',
               '</div>',
             '</form>',
           '</section>',
           '<section class="ph-vm-step ph-done" id="phStep3" aria-label="예약 접수 확인" hidden>',
-            '<div class="ph-done-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></div>',
-            '<h4 class="ph-done-title" id="phDoneTitle">선택하신 방문 일정이 복사되었습니다.</h4>',
-            '<p class="ph-done-sub" id="phDoneSub">아래 버튼에서 예약 페이지로 이동해 최종 접수해 주세요.</p>',
-            '<div class="ph-summary"><div><span>예약자 성함</span><b id="phSumName"></b></div><div><span>휴대폰 번호</span><b id="phSumPhone"></b></div><div><span>방문 일자</span><b id="phSumDate"></b></div><div><span>방문 시간</span><b id="phSumTime"></b></div></div>',
-            '<a class="ph-done-go" id="phGoReserve" href="' + RESERVE_URL + '" target="_blank" rel="noopener noreferrer">예약 페이지에서 최종 접수하기</a>',
-            '<a class="ph-done-call" href="' + TEL_HREF + '">' + ICON_PHONE + '전화 문의 1555-1903</a>',
-            '<p class="ph-done-note">선택하신 일정은 자동으로 복사되었습니다. 예약 페이지에서 위 내용을 확인하고 접수를 완료해 주세요.</p>',
-            '<button type="button" class="ph-done-back" id="phBackEdit">일정 수정하기</button>',
+            '<div class="ph-done-ic" id="phDoneIc"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></div>',
+            '<h4 class="ph-done-title" id="phDoneTitle">방문예약이 접수되었습니다.</h4>',
+            '<p class="ph-done-sub" id="phDoneSub">확인 후 대표번호 1555-1903으로 안내 연락드리겠습니다.</p>',
+            '<div class="ph-summary"><div><span>방문 희망일</span><b id="phSumDate"></b></div><div><span>방문 희망시간</span><b id="phSumTime"></b></div><div><span>예약자 성함</span><b id="phSumName"></b></div><div><span>연락처</span><b id="phSumPhone"></b></div></div>',
+            '<a class="ph-done-go" id="phGoReserve" href="' + TEL_HREF + '">' + ICON_PHONE + '전화 문의 · ' + TEL_TEXT + '</a>',
+            '<button type="button" class="ph-done-copy" id="phRetry" hidden>다시 시도</button>',
+            '<p class="ph-done-note" id="phDoneNote" hidden></p>',
+            '<button type="button" class="ph-done-back" id="phBackEdit" hidden>일정 수정하기</button>',
+            '<button type="button" class="ph-done-close" id="phDoneClose" data-ph-close-visit>닫기</button>',
           '</section>',
         '</div>',
       '</section>',
@@ -305,6 +312,7 @@
   var pickChange = root.querySelector("#phPickChange");
   var step1Next = root.querySelector("#phStep1Next");
   var step2Back = root.querySelector("#phStep2Back");
+  var doneIc = root.querySelector("#phDoneIc");
   var doneTitle = root.querySelector("#phDoneTitle");
   var doneSub = root.querySelector("#phDoneSub");
   var sumName = root.querySelector("#phSumName");
@@ -313,6 +321,10 @@
   var sumTime = root.querySelector("#phSumTime");
   var goReserve = root.querySelector("#phGoReserve");
   var backEdit = root.querySelector("#phBackEdit");
+  var retryBtn = root.querySelector("#phRetry");
+  var doneNote = root.querySelector("#phDoneNote");
+  var honeyInput = root.querySelector("#phHoney");
+  var submitBtn = root.querySelector("#phSubmitBtn");
 
   /* 주제 버튼 */
   TOPICS.forEach(function (t) {
@@ -583,6 +595,8 @@
   var selTime = "";
   var completed = false;
   var currentStep = 1;
+  var lastCopyStr = "";
+  var submitting = false;
   var viewYear = TODAY.getFullYear();
   var viewMonth = TODAY.getMonth();
   var MAX_MONTHS = 6;
@@ -738,15 +752,79 @@
     selDate = "";
     selTime = "";
     completed = false;
+    lastCopyStr = "";
     errEl.textContent = "";
     step1Err.textContent = "";
     [nameField, phoneField].forEach(function (f) { f.classList.remove("err"); });
+    step3El.classList.remove("is-success", "is-fallback");
+    retryBtn.hidden = true;
+    doneNote.hidden = true;
+    doneNote.textContent = "";
+    backEdit.hidden = true;
+    if (honeyInput) honeyInput.value = "";
+    setSubmitting(false);
     viewYear = TODAY.getFullYear();
     viewMonth = TODAY.getMonth();
     buildTimeButtons();
     renderCal();
     updateStep1State();
     goStep(1);
+  }
+
+  function setSubmitting(on) {
+    submitting = on;
+    submitBtn.disabled = on;
+    submitBtn.classList.toggle("is-loading", on);
+    submitBtn.setAttribute("aria-busy", on ? "true" : "false");
+    submitBtn.textContent = on ? "접수 중..." : "사전 방문예약 접수하기";
+    retryBtn.disabled = on;
+    retryBtn.textContent = on ? "접수 중..." : "다시 시도";
+    pickChange.disabled = on;
+    step2Back.disabled = on;
+  }
+
+  function fillSummary(data) {
+    sumName.textContent = data.name;
+    sumPhone.textContent = data.phone;
+    sumDate.textContent = fmtShortDate(data.date);
+    sumTime.textContent = data.time;
+  }
+
+  function showSuccess(data) {
+    completed = true;
+    step3El.classList.remove("is-fallback");
+    step3El.classList.add("is-success");
+    doneIc.innerHTML = ICON_CHECK;
+    doneTitle.textContent = "방문예약이 접수되었습니다.";
+    doneSub.textContent = "확인 후 대표번호 " + TEL_TEXT + "으로 안내 연락드리겠습니다.";
+    fillSummary(data);
+    goReserve.innerHTML = ICON_PHONE + "전화 문의 · " + TEL_TEXT;
+    goReserve.setAttribute("href", TEL_HREF);
+    retryBtn.hidden = true;
+    doneNote.hidden = true;
+    doneNote.textContent = "";
+    backEdit.hidden = true;
+    goStep(3);
+    try { goReserve.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function showFallback(data, copied) {
+    step3El.classList.remove("is-success");
+    step3El.classList.add("is-fallback");
+    doneIc.innerHTML = ICON_PHONE_LG;
+    doneTitle.textContent = "방문예약 접수 연결이 원활하지 않습니다.";
+    doneSub.textContent = copied
+      ? "선택하신 방문 일정이 클립보드에 자동으로 복사되었습니다. 아래 버튼으로 전화 연결 후 말씀해 주시면 방문예약을 도와드립니다."
+      : "아래 버튼으로 전화 연결 후, 선택하신 일정과 성함·연락처를 말씀해 주시면 방문예약을 도와드립니다.";
+    fillSummary(data);
+    goReserve.innerHTML = ICON_PHONE + "전화로 방문예약 · " + TEL_TEXT;
+    goReserve.setAttribute("href", TEL_HREF);
+    retryBtn.hidden = false;
+    doneNote.hidden = false;
+    doneNote.textContent = "잠시 후 다시 시도하시거나, 전화로 바로 예약해 주세요.";
+    backEdit.hidden = false;
+    goStep(3);
+    try { goReserve.focus({ preventScroll: true }); } catch (e) {}
   }
 
   function fail(msg, fieldEl, focusEl) {
@@ -778,8 +856,22 @@
     });
   }
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
+  function buildPayload(data) {
+    return {
+      "단지명": COMPLEX_NAME,
+      "방문 희망일": fmtShortDate(data.date),
+      "방문 희망시간": data.time,
+      "예약자 성함": data.name,
+      "연락처": data.phone,
+      "_subject": FORM_SUBJECT,
+      "_template": "table",
+      "_captcha": "false",
+      "_honey": honeyInput ? honeyInput.value : ""
+    };
+  }
+
+  function submitVisit() {
+    if (submitting) return;
     errEl.textContent = "";
     [nameField, phoneField].forEach(function (f) { f.classList.remove("err"); });
     var name = nameInput.value.trim();
@@ -791,26 +883,59 @@
 
     var data = { name: name, phone: phoneInput.value, date: selDate, time: selTime };
     var copyStr = [
-      "[천안아산역 그랑시티 필하우스 견본주택 사전 방문 예약]",
+      "[천안아산역 그랑시티 필하우스 모델하우스 사전 방문 예약]",
+      "방문 희망일: " + fmtShortDate(data.date),
+      "방문 희망시간: " + data.time,
       "예약자 성함: " + data.name,
-      "휴대폰 번호: " + data.phone,
-      "방문 일자: " + fmtDate(data.date),
-      "방문 시간: " + data.time
+      "연락처: " + data.phone
     ].join("\n");
+    lastCopyStr = copyStr;
+    var payload = buildPayload(data);
+    /* 클립보드 복사는 사용자 제스처(제출 클릭) 안에서 바로 시작해 두고, 전송 실패 시 폴백 안내에 사용 */
+    var copiedPromise = copyText(copyStr);
+    setSubmitting(true);
 
-    copyText(copyStr).then(function (ok) {
-      sumName.textContent = data.name;
-      sumPhone.textContent = data.phone;
-      sumDate.textContent = fmtDate(data.date);
-      sumTime.textContent = data.time;
-      doneTitle.textContent = ok ? "선택하신 방문 일정이 복사되었습니다." : "선택하신 방문 일정이 정리되었습니다.";
-      doneSub.textContent = ok
-        ? "아래 버튼에서 예약 페이지로 이동해 최종 접수해 주세요."
-        : "자동 복사가 지원되지 않았습니다. 아래 내용을 확인한 뒤 예약 페이지로 이동해 최종 접수해 주세요.";
-      completed = true;
-      goStep(3);
-      try { goReserve.focus({ preventScroll: true }); } catch (e2) {}
-    });
+    var finished = false;
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 15000) : null;
+    function finish(ok) {
+      if (finished) return;
+      finished = true;
+      if (timer) clearTimeout(timer);
+      setSubmitting(false);
+      if (ok) {
+        showSuccess(data);
+      } else {
+        copiedPromise.then(function (copied) { showFallback(data, copied); });
+      }
+    }
+
+    try {
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (json) {
+          var good = !!(res.ok && json && (json.success === true || json.success === "true"));
+          finish(good);
+        });
+      }).catch(function () {
+        finish(false);
+      });
+    } catch (e) {
+      finish(false);
+    }
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    submitVisit();
+  });
+
+  retryBtn.addEventListener("click", function () {
+    submitVisit();
   });
 
   backEdit.addEventListener("click", function () {
