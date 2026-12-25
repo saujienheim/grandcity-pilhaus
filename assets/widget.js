@@ -10,7 +10,7 @@
   var TEL_HREF = "tel:15551903";
   var TEL_TEXT = "1555-1903";
   var RESERVE_URL = "https://naver.me/GVVFnUeY";
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/sinhwa9865@naver.com";
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/sh1986@naver.com";
   var FORM_SUBJECT = "[그랑시티 필하우스] 새 방문예약 접수";
   var COMPLEX_NAME = "천안아산역 그랑시티 필하우스";
   var FALLBACK_TEXT = "문의하신 내용은 현재 안내 자료에서 확인되지 않습니다. 실시간 잔여 동·호수와 세부 조건은 1555-1903 또는 모델하우스 방문예약으로 바로 확인해 드립니다.";

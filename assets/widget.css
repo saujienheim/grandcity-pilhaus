@@ -20,7 +20,7 @@ body.ph-lock{overflow:hidden}
 
 /* ───────── 플로팅 도크 버튼 (투명 로봇 + 배지 · 필하우스 틸 + 골드 · 24시간 반짝이) ───────── */
 .ph-fab{
-  position:fixed;right:13px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:95;
+  position:fixed;right:13px;bottom:calc(87px + env(safe-area-inset-bottom));z-index:95;
   display:flex;flex-direction:column;align-items:center;width:auto;height:auto;padding:0;border:0;
   background:none;color:#fff;cursor:pointer;letter-spacing:-.01em;overflow:visible;isolation:isolate;
   -webkit-tap-highlight-color:transparent;
