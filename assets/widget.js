@@ -10,7 +10,17 @@
   var TEL_HREF = "tel:15551903";
   var TEL_TEXT = "1555-1903";
   var RESERVE_URL = "https://naver.me/GVVFnUeY";
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/sh1986@naver.com";
+  var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxXF45UwLKEu2JVNYAV2Vr6JNs03-Gc9fUnToeXdFcqLhoK1bHoYCBz2FnEbFyHH9WBhg/exec";
+  /* UTM 유입경로 자동 저장·읽기 (서브페이지 이동 후 예약해도 sessionStorage로 보존) */
+  var utmParams = {};
+  try {
+    var sp = new URLSearchParams(window.location.search);
+    ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+      var v = sp.get(k);
+      if (v) { sessionStorage.setItem("eroun_" + k, v); utmParams[k] = v; }
+      else { var sv = sessionStorage.getItem("eroun_" + k); if (sv) utmParams[k] = sv; }
+    });
+  } catch (e) {}
   var FORM_SUBJECT = "[그랑시티 필하우스] 새 방문예약 접수";
   var COMPLEX_NAME = "천안아산역 그랑시티 필하우스";
   var FALLBACK_TEXT = "문의하신 내용은 현재 안내 자료에서 확인되지 않습니다. 실시간 잔여 동·호수와 세부 조건은 1555-1903 또는 모델하우스 방문예약으로 바로 확인해 드립니다.";
@@ -760,9 +770,10 @@
       "방문 희망시간": data.time,
       "예약자 성함": data.name,
       "연락처": data.phone,
-      "_subject": FORM_SUBJECT,
-      "_template": "table",
-      "_captcha": "false",
+      "utm_source": utmParams.utm_source || "직접/미지정",
+      "utm_medium": utmParams.utm_medium || "",
+      "utm_campaign": utmParams.utm_campaign || "",
+      "page_url": window.location.href,
       "_honey": honeyInput ? honeyInput.value : ""
     };
   }
@@ -810,7 +821,7 @@
     try {
       fetch(FORM_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8", "Accept": "application/json" },
         body: JSON.stringify(payload),
         signal: ctrl ? ctrl.signal : undefined
       }).then(function (res) {
